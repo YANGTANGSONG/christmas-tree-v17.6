@@ -1,2 +1,34 @@
-# christmas-tree-v17.6
-An interactive 3D Christmas tree in a single HTML file — canvas particles, fairy lights, snow and a built-in Jingle Bells.
+# christmas-tree v17.6
+
+一个可以开门见山发给朋友的圣诞树：单文件 HTML，纯 Canvas 手写 3D 投影，零依赖、零构建。
+
+## 效果
+
+- 由约 2000 个粒子构成的圆锥形圣诞树，绕轴自转，带前后景分层与体积剪影
+- 螺旋缠绕的暖色小灯串，逐颗呼吸闪烁
+- 48 颗玻璃质感挂饰，3D 排序、遮挡正确
+- 树顶五角星 + 旋转光芒 + 辉光
+- 飘雪、星空、地面光晕
+- 交互：拖动旋转 / 滚轮缩放 / 点击撒雪
+- 内置 WebAudio 合成的《铃儿响叮当》，点击按钮播放，无需任何音频文件
+
+## 使用
+
+直接双击 `index.html`，或部署到静态托管。
+
+开启 GitHub Pages 后访问：
+
+```
+https://yangtangsong.github.io/christmas-tree-v17.6/
+```
+
+## 实现要点
+
+- 单文件：HTML + CSS + JS 全部内联，不请求任何外部资源
+- 相机透视：`k = f / (camZ + zr)`，按深度排序后绘制
+- 光晕、挂饰为离屏 canvas 预渲染精灵，避免逐帧创建渐变
+- 自适应：按视口高度换算焦距，窄屏自动拉远
+
+## 许可
+
+MIT
