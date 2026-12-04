@@ -46,10 +46,10 @@
   }
 
   .hint {
-    position: fixed; left: 50%; transform: translateX(-50%);
-    bottom: clamp(78px, 9.6vh, 92px);
+    display: block; box-sizing: border-box;
+    margin-top: 18px;
     font: 400 clamp(10px, 1.05vw, 12px) / 1.6 ui-monospace, Menlo, Consolas, monospace;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.2em;
     color: rgba(174, 194, 224, 0.34);
     pointer-events: none; white-space: nowrap;
     transition: opacity 1.2s ease;
@@ -111,9 +111,8 @@
 <div class="hud">
   <h1>Merry Christmas</h1>
   <p class="sub">christmas&nbsp;tree · v17.6</p>
+  <div class="hint" id="hint">拖动旋转 · 滚轮缩放 · 点击撒雪</div>
 </div>
-
-<div class="hint" id="hint">拖动旋转 · 滚轮缩放 · 点击撒雪</div>
 
 <div class="controls">
   <button class="btn" id="musicBtn" aria-pressed="false" type="button">
@@ -217,6 +216,11 @@
     }
   })();
 
+  // keep needles from spilling below the base ring
+  for (var k = 0; k < foliage.length; k++) {
+    if (foliage[k].y < -TH * 0.5) foliage[k].y = -TH * 0.5 + Math.random() * 0.12;
+  }
+
   var ornaments = [];
   (function buildOrnaments() {
     for (var i = 0; i < 48; i++) {
@@ -227,7 +231,7 @@
         x: Math.cos(a) * rad * 1.01,
         y: -TH * 0.5 + t * TH,
         z: Math.sin(a) * rad * 1.01,
-        size: 0.085 + Math.random() * 0.055,
+        size: 0.115 + Math.random() * 0.065,
         sprite: ballColors[(Math.random() * ballColors.length) | 0],
         ph: Math.random() * Math.PI * 2
       });
@@ -339,6 +343,13 @@
     halo.addColorStop(1, 'rgba(4,7,14,0)');
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, W, H);
+
+    // fade the base into the night
+    var vg = ctx.createLinearGradient(0, H * 0.80, 0, H);
+    vg.addColorStop(0, 'rgba(4,7,12,0)');
+    vg.addColorStop(1, 'rgba(4,7,12,0.88)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, H * 0.80, W, H * 0.20);
   }
 
   function drawGround() {
@@ -483,7 +494,7 @@
       ctx.fill();
     } else if (it.type === 1) {
       var glow = it.cool ? glowCool : (it.tw > 0.75 ? glowWarm : glowWarm2);
-      var sz = (0.17 + 0.19 * it.tw) * it.k * (0.62 + 0.38 * df);
+      var sz = (0.19 + 0.21 * it.tw) * it.k * (0.62 + 0.38 * df);
       ctx.globalCompositeOperation = 'lighter';
       ctx.globalAlpha = 0.30 + 0.60 * it.tw;
       ctx.drawImage(glow, it.sx - sz, it.sy - sz, sz * 2, sz * 2);
